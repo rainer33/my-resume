@@ -1,0 +1,41 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #0056b3;
+    --light-bg: #f8f9fa;
+    --border: #dee2e6;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    line-height: 1.6;
+    background-color: #e9ecef;
+    margin: 0;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+header { border-bottom: 3px solid var(--primary); padding-bottom: 20px; margin-bottom: 30px; }
+h2 { font-size: 1.5em; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 5px; margin-top: 30px; }
+
+.about-box { background: var(--light-bg); padding: 20px; border-radius: 8px; border-left: 5px solid var(--accent); white-space: pre-line; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+.skill-row { display: grid; grid-template-columns: 140px 1fr; border-bottom: 1px dashed var(--border); padding: 8px 0; }
+.exp-item { margin-bottom: 20px; }
+.exp-header { display: flex; justify-content: space-between; font-weight: bold; }
+
+.print-btn {
+    position: fixed; bottom: 30px; right: 30px; padding: 12px 24px;
+    background: var(--primary); color: white; border: none; border-radius: 50px; cursor: pointer;
+}
+
+@media print {
+    body { background: white; }
+    .container { box-shadow: none; margin: 0; width: 100%; }
+    .print-btn { display: none; }
+}
