@@ -2,240 +2,78 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>이력서_민자홍</title>
-    <style>
-        :root {
-            --primary: #2c3e50;
-            --secondary: #34495e;
-            --accent: #0056b3;
-            --light-bg: #f8f9fa;
-            --border: #dee2e6;
-        }
-
-        body {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            margin: 0;
-            padding: 0;
-            background-color: #e9ecef;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            background: #fff;
-            padding: 40px 60px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-
-        header {
-            border-bottom: 3px solid var(--primary);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-
-        .profile-title h1 {
-            margin: 0;
-            font-size: 2.8em;
-            letter-spacing: -1px;
-            color: var(--primary);
-        }
-        .profile-subtitle {
-            font-size: 1.25em;
-            color: var(--secondary);
-            font-weight: 600;
-            margin-top: 5px;
-        }
-
-        section { margin-bottom: 35px; }
-        h2 {
-            font-size: 1.6em;
-            color: var(--primary);
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 8px;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-
-        .about-me-content {
-            background: var(--light-bg);
-            padding: 25px;
-            border-radius: 8px;
-            border-left: 5px solid var(--accent);
-            font-size: 1.05em;
-            white-space: pre-line;
-        }
-
-        .summary-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 15px;
-        }
-        .summary-item { font-size: 0.95em; }
-        .summary-item strong { color: var(--accent); }
-
-        .skill-box {
-            display: grid;
-            grid-template-columns: 150px 1fr;
-            margin-bottom: 10px;
-            border-bottom: 1px dashed var(--border);
-            padding-bottom: 8px;
-        }
-        .skill-category { font-weight: bold; color: var(--accent); }
-
-        .exp-item { margin-bottom: 25px; page-break-inside: avoid; }
-        .exp-row {
-            display: flex;
-            justify-content: space-between;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-        .exp-company { color: var(--primary); }
-        .exp-period { color: #666; font-size: 0.9em; }
-        .exp-desc { margin: 5px 0; color: var(--secondary); font-weight: 600; }
-        .exp-details { margin: 5px 0 0 15px; padding: 0; list-style-type: circle; font-size: 0.95em; }
-
-        .print-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            padding: 15px 25px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            font-weight: bold;
-            z-index: 1000;
-        }
-
-        @media print {
-            body { background: white; }
-            .container { margin: 0; padding: 20px; box-shadow: none; max-width: 100%; }
-            .print-btn { display: none; }
-        }
-    </style>
+    <title>민자홍 이력서</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 </head>
 <body>
+    <button class="print-btn" onclick="window.print()">📄 PDF 저장</button>
+    <div class="container" id="resume">
+        로딩 중...
+    </div>
 
-<button class="print-btn" onclick="window.print()">📄 PDF 저장 및 인쇄</button>
+    <script>
+        async function loadResume() {
+            try {
+                const response = await fetch('resume-data.yaml');
+                const yamlText = await response.text();
+                const data = jsyaml.load(yamlText);
 
-<div class="container">
-    <header>
-        <div class="profile-title">
-            <h1>민자홍</h1>
-            <div class="profile-subtitle">20년차 풀스택 & 데이터 엔지니어링 전문가</div>
-        </div>
-    </header>
+                const html = `
+                    <header>
+                        <h1>${data.info.name}</h1>
+                        <p style="font-size:1.2em; color:#666;">${data.info.title}</p>
+                    </header>
 
-    <section>
-        <h2>About Me</h2>
-        <div class="about-me-content">
-            20년차 풀스택 개발자로서 공공·기업 SI 프로젝트에서 40여 개 이상의 신규 시스템 구축 및 20건 이상의 고도화 프로젝트를 수행해 왔습니다. 
-            최근에는 LG 에너지솔루션 및 해양수산부 주요 시스템 개발에 참여하여 복잡한 도메인 요구 사항을 성공적으로 구현했습니다.
+                    <section>
+                        <h2>About Me</h2>
+                        <div class="about-box">${data.about_me}</div>
+                    </section>
 
-            데이터 분야에서는 5억 건 이상의 공공 데이터 마이그레이션을 총괄하며 데이터 정합성 99.9% 이상을 확보하였고, 표준 검증 자동화를 통해 업무 소요 시간을 50% 절감하는 성과를 보유하고 있습니다.
+                    <section>
+                        <h2>Professional Summary</h2>
+                        <div class="summary-grid">
+                            ${data.summary.map(s => `<div class="summary-item">✔ ${s}</div>`).join('')}
+                        </div>
+                    </section>
 
-            단순한 개발을 넘어 데이터 표준화 및 품질 자동화 체계 구축, AI Agent 기반 반복 작업 자동화 분야에 높은 이해도와 실전 경험을 갖추고 있으며, 비즈니스 가치와 운영 효율을 동시에 극대화하는 것을 목표로 합니다.
-        </div>
-    </section>
+                    <section>
+                        <h2>Technical Skills</h2>
+                        ${Object.entries(data.skills).map(([cat, val]) => `
+                            <div class="skill-row">
+                                <b style="color:var(--accent)">${cat.replace('_',' ')}</b>
+                                <span>${val}</span>
+                            </div>
+                        `).join('')}
+                    </section>
 
-    <section>
-        <h2>Professional Summary</h2>
-        <div class="summary-grid">
-            <div class="summary-item"><strong>경력 성과:</strong> SI 프로젝트 40+ 구축 및 20+ 고도화</div>
-            <div class="summary-item"><strong>데이터 역량:</strong> 5억 건 이상의 대용량 이관 (오류율 0%)</div>
-            <div class="summary-item"><strong>리더십:</strong> 5~8명 규모 팀 리드 및 해외 개발자 협업</div>
-            <div class="summary-item"><strong>핵심 가치:</strong> 데이터 표준화 및 품질 자동화 전문가</div>
-        </div>
-    </section>
+                    <section>
+                        <h2>Experience</h2>
+                        ${data.experience.map(exp => `
+                            <div class="exp-item">
+                                <div class="exp-header"><span>${exp.company}</span><span>${exp.period}</span></div>
+                                <div style="font-weight:600; color:#444;">${exp.desc}</div>
+                                <ul style="font-size:0.95em;">${exp.details.map(d => `<li>${d}</li>`).join('')}</ul>
+                            </div>
+                        `).join('')}
+                    </section>
 
-    <section>
-        <h2>Technical Skills</h2>
-        <div class="skill-box">
-            <div class="skill-category">Backend</div>
-            <div>Java, Spring, JSP, Python, Go, XML</div>
-        </div>
-        <div class="skill-box">
-            <div class="skill-category">Data Eng.</div>
-            <div>ETL, DB Migration, NiFi, Solr, ElasticSearch, 데이터 모델링/표준화</div>
-        </div>
-        <div class="skill-box">
-            <div class="skill-category">Database</div>
-            <div>Oracle PL/SQL, PostgreSQL, MSSQL, MariaDB</div>
-        </div>
-        <div class="skill-box">
-            <div class="skill-category">DevOps/Etc.</div>
-            <div>Linux, GitLab, Docker, Jenkins, Git, AI Agent Benchmark (Terminal Bench)</div>
-        </div>
-    </section>
-
-    <section>
-        <h2>Experience</h2>
-        <div class="exp-item">
-            <div class="exp-row">
-                <span class="exp-company">비트플래닛 (개발 프리랜서)</span>
-                <span class="exp-period">2025.12 ~ 재직 중</span>
-            </div>
-            <div class="exp-desc">대한체육회 스포츠클럽 시스템 구축 프로젝트</div>
-            <ul class="exp-details">
-                <li>클럽 파트 시스템 분석 및 기능 개발</li>
-            </ul>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-row">
-                <span class="exp-company">인포젠 (LG 에너지솔루션 프로젝트)</span>
-                <span class="exp-period">2022.07 ~ 2025.10</span>
-            </div>
-            <div class="exp-desc">LG 에너지솔루션 고도화 및 구축 (SPDM, ESG 경영, 환경안전포탈)</div>
-            <ul class="exp-details">
-                <li>SPDM 고도화 분석 설계 및 개발</li>
-                <li>ESG 경영시스템 탄소중립 시스템 구축 분석 설계</li>
-                <li>환경안전포탈 시스템 고도화 분석 설계</li>
-            </ul>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-row">
-                <span class="exp-company">선도소프트 / 한국해양기상기술</span>
-                <span class="exp-period">2023.08 ~ 2025.05</span>
-            </div>
-            <div class="exp-desc">해양수산부 공동활용체계 시스템 개선 및 고도화</div>
-            <ul class="exp-details">
-                <li>데이터 표준, 파이프라인, 모델링, 데이터 품질 검증</li>
-                <li>대규모 데이터 마이그레이션 및 분석 설계</li>
-            </ul>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-row">
-                <span class="exp-company">주식회사 서비스링크 (차장 / 베트남 주재원)</span>
-                <span class="exp-period">2018.09 ~ 2022.04</span>
-            </div>
-            <div class="exp-desc">피씨방 원격 중계 시스템 구축 및 해외 개발 리딩</div>
-            <ul class="exp-details">
-                <li>개발팀 리딩 및 분석 설계 총괄</li>
-                <li>현지 개발자 대상 설계/품질 리뷰 체계 구축 (영어 협업)</li>
-            </ul>
-        </div>
-    </section>
-
-    <section>
-        <h2>Education</h2>
-        <div class="exp-item">
-            <div class="exp-row">
-                <span class="exp-company">한국방송통신대학교</span>
-                <span class="exp-period">2023.09 ~ 2025.09</span>
-            </div>
-            <div class="exp-desc">컴퓨터과학과 졸업 (편입)</div>
-        </div>
-    </section>
-</div>
-
+                    <section>
+                        <h2>Education</h2>
+                        ${data.education.map(edu => `
+                            <div class="exp-item">
+                                <div class="exp-header"><span>${edu.school}</span><span>${edu.period}</span></div>
+                                <div>${edu.desc}</div>
+                            </div>
+                        `).join('')}
+                    </section>
+                `;
+                document.getElementById('resume').innerHTML = html;
+            } catch (e) {
+                document.getElementById('resume').innerHTML = "데이터를 불러오는 데 실패했습니다. (로컬에서는 서버 환경이 필요합니다)";
+            }
+        }
+        loadResume();
+    </script>
 </body>
 </html>
